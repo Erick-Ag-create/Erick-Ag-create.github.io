@@ -4,51 +4,95 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bodega Don Lucho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+  :root { --main:#b45309; --soft:#fffbeb; --dark:#1f2937; --wa:#22c55e; }
   * { box-sizing: border-box; }
-  body { font-family: Arial, sans-serif; margin: 0; color: #1f2937; background: #fffbeb; }
-  header { background: #b45309; color: #fff; text-align: center; padding: 60px 20px; }
-  header h1 { margin: 0 0 8px; font-size: 2.2rem; }
-  header p { margin: 0 0 20px; }
-  .btn { display: inline-block; background: #22c55e; color: #052e16; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: bold; }
-  section { max-width: 800px; margin: 0 auto; padding: 40px 20px; text-align: center; }
-  h2 { color: #b45309; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; }
-  .card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,.1); }
-  .card span { font-size: 2.2rem; display: block; margin-bottom: 6px; }
-  footer { background: #1f2937; color: #cbd5e1; text-align: center; padding: 20px; font-size: .85rem; }
-  footer a { color: #4ade80; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; font-family:'Poppins',Arial,sans-serif; color:var(--dark); background:var(--soft); line-height:1.6; }
+  .wrap { max-width:800px; margin:0 auto; padding:0 20px; }
+  header { background:linear-gradient(135deg,#b45309,#d97706); color:#fff; text-align:center; padding:70px 20px 60px; }
+  header h1 { margin:0 0 8px; font-size:clamp(2rem,7vw,2.8rem); }
+  header p { margin:0 0 24px; font-size:1.1rem; opacity:.95; }
+  .btn { display:inline-block; padding:14px 26px; border-radius:999px; text-decoration:none; font-weight:700; margin:6px; }
+  .btn.wa { background:var(--wa); color:#052e16; }
+  .btn.map { background:rgba(255,255,255,.2); color:#fff; border:2px solid rgba(255,255,255,.6); }
+  .aviso { background:var(--dark); color:#fde68a; text-align:center; padding:12px; font-size:.95rem; }
+  section { padding:44px 0; }
+  h2 { text-align:center; color:var(--main); font-size:1.6rem; margin:0 0 24px; }
+  .productos { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+  .prod { background:#fff; border-radius:14px; padding:16px 18px; display:flex; align-items:center; gap:14px; box-shadow:0 2px 8px rgba(0,0,0,.07); }
+  .prod .ico { font-size:2rem; }
+  .prod b { display:block; }
+  .prod small { color:var(--main); font-weight:700; }
+  .nota { text-align:center; color:#6b7280; font-size:.85rem; margin-top:14px; }
+  .pasos { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; text-align:center; }
+  .paso { background:#fff; border-radius:14px; padding:22px; box-shadow:0 2px 8px rgba(0,0,0,.07); }
+  .paso .n { display:inline-flex; width:34px; height:34px; border-radius:50%; background:var(--main); color:#fff; font-weight:700; align-items:center; justify-content:center; margin-bottom:8px; }
+  .info { background:#fff; text-align:center; }
+  .flotante { position:fixed; right:16px; bottom:16px; background:var(--wa); color:#052e16; font-weight:700; text-decoration:none; padding:14px 20px; border-radius:999px; box-shadow:0 4px 14px rgba(0,0,0,.3); z-index:10; }
+  footer { background:var(--dark); color:#cbd5e1; text-align:center; padding:24px 20px 80px; font-size:.85rem; }
+  footer a { color:#4ade80; }
 </style>
 </head>
 <body>
+
 <header>
   <h1>Bodega Don Lucho</h1>
   <p>Todo lo que necesitas, cerca de tu casa.</p>
-  <a class="btn" href="https://wa.me/51921732805?text=Hola%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20una%20web%20para%20mi%20negocio">Escríbenos por WhatsApp</a>
+  <a class="btn wa" data-msg="Hola, quisiera hacer un pedido">Pedir por WhatsApp</a>
+  <a class="btn map" href="https://maps.google.com" target="_blank" rel="noopener">Cómo llegar</a>
 </header>
 
+<div class="aviso">🚚 Delivery gratis en la zona por compras desde S/ 30</div>
+
 <section>
-  <h2>Lo que encuentras</h2>
-  <div class="grid">
-    <div class="card"><span>🥖</span>Pan fresco</div>
-    <div class="card"><span>🥛</span>Lácteos</div>
-    <div class="card"><span>🥤</span>Bebidas</div>
-    <div class="card"><span>🍚</span>Abarrotes</div>
-    <div class="card"><span>🧼</span>Limpieza</div>
-    <div class="card"><span>🍪</span>Snacks</div>
+  <div class="wrap">
+    <h2>Lo que más se lleva</h2>
+    <div class="productos">
+      <div class="prod"><span class="ico">🥖</span><div><b>Pan francés</b><small>S/ 0.30 c/u</small></div></div>
+      <div class="prod"><span class="ico">🥛</span><div><b>Leche evaporada</b><small>S/ 4.50</small></div></div>
+      <div class="prod"><span class="ico">🍚</span><div><b>Arroz 1 kg</b><small>S/ 4.80</small></div></div>
+      <div class="prod"><span class="ico">🫒</span><div><b>Aceite 1 L</b><small>S/ 9.50</small></div></div>
+      <div class="prod"><span class="ico">🥤</span><div><b>Gaseosa 1.5 L</b><small>S/ 6.00</small></div></div>
+      <div class="prod"><span class="ico">🥚</span><div><b>Huevos (6 unid.)</b><small>S/ 5.00</small></div></div>
+    </div>
+    <p class="nota">Precios de ejemplo. ¿Buscas otra cosa? Escríbenos y te decimos si hay.</p>
   </div>
 </section>
 
-<section>
-  <h2>Horario</h2>
-  <p>Lunes a sábado: 7:00 a.m. - 10:00 p.m.<br>Domingos: 8:00 a.m. - 8:00 p.m.</p>
-  <h2>Ubicación</h2>
-  <p>Av. Ejemplo 123, tu distrito</p>
+<section style="background:#fef3c7">
+  <div class="wrap">
+    <h2>Pedir es fácil</h2>
+    <div class="pasos">
+      <div class="paso"><div class="n">1</div><br><b>Escríbenos</b><br>Dinos qué necesitas.</div>
+      <div class="paso"><div class="n">2</div><br><b>Te confirmamos</b><br>Precio y tiempo de entrega.</div>
+      <div class="paso"><div class="n">3</div><br><b>Lo recibes</b><br>En tu puerta o lo recoges.</div>
+    </div>
+  </div>
 </section>
 
+<section class="info">
+  <div class="wrap">
+    <h2>Horario y ubicación</h2>
+    <p><b>Lunes a sábado:</b> 7:00 a.m. - 10:00 p.m.<br><b>Domingos:</b> 8:00 a.m. - 8:00 p.m.</p>
+    <p>📍 Av. Ejemplo 123, tu distrito</p>
+  </div>
+</section>
+
+<a class="flotante wa" data-msg="Hola, quisiera hacer un pedido">💬 Pedir</a>
+
 <footer>
-  Página de ejemplo hecha por <a href="https://erick-ag-create.github.io">Erick</a>.
+  Página de ejemplo hecha por <a href="../">Erick</a>.<br>
   ¿Quieres una igual para tu negocio? Escríbeme.
 </footer>
+
+<script>
+  const NUMERO = "51921732805";
+  document.querySelectorAll('.wa').forEach(a => {
+    a.href = 'https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(a.dataset.msg);
+  });
+</script>
 </body>
 </html>
