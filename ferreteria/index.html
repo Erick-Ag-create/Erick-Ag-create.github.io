@@ -4,59 +4,204 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ferretería El Tornillo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+  :root { --carbon:#1f2328; --naranja:#ff6a00; --amarillo:#ffc400; --acero:#e3e6ea; --fondo:#f1f3f5; }
   * { box-sizing: border-box; }
-  body { font-family: Arial, sans-serif; margin: 0; color: #e5e7eb; background: #111827; }
-  header { background: #facc15; color: #111827; text-align: center; padding: 60px 20px; }
-  header h1 { margin: 0 0 8px; font-size: 2.2rem; }
-  header p { margin: 0 0 20px; font-weight: bold; }
-  .btn { display: inline-block; background: #111827; color: #facc15; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: bold; }
-  section { max-width: 800px; margin: 0 auto; padding: 40px 20px; text-align: center; }
-  h2 { color: #facc15; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
-  .card { background: #1f2937; border: 1px solid #374151; border-radius: 12px; padding: 20px; }
-  .card span { font-size: 2.2rem; display: block; margin-bottom: 6px; }
-  .info { background: #1f2937; }
-  footer { background: #030712; color: #9ca3af; text-align: center; padding: 20px; font-size: .85rem; }
-  footer a { color: #facc15; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; font-family:'Poppins',Arial,sans-serif; background:var(--fondo); color:var(--carbon); line-height:1.5; }
+  .wrap { max-width:900px; margin:0 auto; padding:0 18px; }
+  .franja { height:12px; background:repeating-linear-gradient(45deg,var(--amarillo) 0 16px,var(--carbon) 16px 32px); }
+  header { background:var(--carbon); color:#fff; padding:44px 0 40px; text-align:center; }
+  .etiqueta { display:inline-block; background:var(--amarillo); color:var(--carbon); font-weight:700; font-size:.75rem; letter-spacing:.12em; padding:4px 12px; border-radius:4px; margin-bottom:12px; }
+  header h1 { margin:0 0 8px; font-size:clamp(1.9rem,7vw,2.7rem); line-height:1.15; }
+  header p { margin:0 auto 22px; color:#cbd2d9; max-width:480px; }
+  .btn { display:inline-block; background:var(--naranja); color:var(--carbon); font-weight:700; padding:14px 26px; border-radius:6px; text-decoration:none; border:none; font-family:inherit; font-size:1rem; cursor:pointer; }
+  .pasos { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:22px; font-size:.85rem; color:#cbd2d9; }
+  .pasos span { background:#2d333b; padding:6px 12px; border-radius:20px; }
+  section { padding:36px 0; }
+  h2 { margin:0 0 18px; font-size:1.5rem; }
+  h2::after { content:""; display:block; width:56px; height:5px; background:var(--naranja); margin-top:6px; border-radius:2px; }
+  #buscador { width:100%; padding:14px 16px; font-size:1rem; font-family:inherit; border:2px solid var(--acero); border-radius:8px; background:#fff; margin-bottom:12px; }
+  #buscador:focus { outline:none; border-color:var(--naranja); }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+  .chip { font-family:inherit; font-size:.9rem; padding:8px 16px; border-radius:20px; border:2px solid var(--carbon); background:#fff; color:var(--carbon); cursor:pointer; font-weight:600; }
+  .chip.activo { background:var(--carbon); color:var(--amarillo); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; }
+  .prod { background:#fff; border-radius:10px; border-left:6px solid var(--naranja); padding:14px; display:flex; flex-direction:column; gap:10px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+  .prod .fila { display:flex; gap:12px; align-items:center; }
+  .ico { font-size:2rem; }
+  .txt b { display:block; }
+  .txt small { display:block; color:#5b6570; }
+  .cat { font-size:.7rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--naranja); }
+  .add { background:var(--carbon); color:var(--amarillo); border:none; border-radius:6px; padding:10px; font-weight:700; font-family:inherit; cursor:pointer; }
+  .add:active { transform:scale(.97); }
+  .vacio { color:#5b6570; padding:10px 0; }
+  .info { background:var(--carbon); color:#fff; text-align:center; }
+  .info h2::after { margin-left:auto; margin-right:auto; }
+  .info p { color:#cbd2d9; margin:6px 0; }
+  .flotante { position:fixed; right:16px; bottom:16px; z-index:20; box-shadow:0 4px 14px rgba(0,0,0,.35); }
+  .hoja { position:fixed; left:0; right:0; bottom:0; z-index:30; background:#fff; max-height:80vh; overflow:auto; border-top:8px solid var(--naranja); border-radius:16px 16px 0 0; padding:20px; transform:translateY(105%); transition:transform .3s; box-shadow:0 -6px 24px rgba(0,0,0,.25); }
+  .hoja.abierta { transform:none; }
+  .hoja-cab { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  .hoja-cab h3 { margin:0; font-size:1.2rem; }
+  .cerrar { background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--carbon); }
+  .item { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--acero); gap:10px; }
+  .cant { display:flex; align-items:center; gap:10px; }
+  .cant button { width:32px; height:32px; border-radius:6px; border:2px solid var(--carbon); background:#fff; font-size:1.1rem; font-weight:700; cursor:pointer; }
+  #enviar { display:block; text-align:center; margin-top:16px; background:#22c55e; }
+  footer { background:#111418; color:#9aa5b1; text-align:center; padding:24px 18px 90px; font-size:.85rem; }
+  footer a { color:var(--amarillo); }
 </style>
 </head>
 <body>
-<header>
-  <h1>Ferretería El Tornillo</h1>
-  <p>Materiales y herramientas para tu obra o tu hogar.</p>
-  <a class="btn" href="https://wa.me/51921732805?text=Hola%2C%20quisiera%20cotizar%20unos%20materiales">Cotiza por WhatsApp</a>
-</header>
 
-<section>
-  <h2>Lo que vendemos</h2>
-  <div class="grid">
-    <div class="card"><span>🔨</span>Herramientas</div>
-    <div class="card"><span>🚰</span>Gasfitería</div>
-    <div class="card"><span>💡</span>Electricidad</div>
-    <div class="card"><span>🎨</span>Pinturas</div>
-    <div class="card"><span>🧱</span>Cemento y obra</div>
-    <div class="card"><span>🔩</span>Pernos y clavos</div>
+<div class="franja"></div>
+<header>
+  <div class="wrap">
+    <span class="etiqueta">FERRETERÍA</span>
+    <h1>El Tornillo</h1>
+    <p>Arma tu lista de materiales y pide tu cotización por WhatsApp, ya ordenada.</p>
+    <a class="btn" href="#catalogo">Armar mi lista</a>
+    <div class="pasos"><span>1. Elige</span><span>2. Agrega a tu lista</span><span>3. Envíala y cotiza</span></div>
+  </div>
+</header>
+<div class="franja"></div>
+
+<section id="catalogo">
+  <div class="wrap">
+    <h2>Catálogo</h2>
+    <input id="buscador" type="search" placeholder="Busca: martillo, cemento, foco...">
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
   </div>
 </section>
 
 <section class="info">
-  <h2>¿Por qué comprar aquí?</h2>
-  <div class="grid">
-    <div class="card"><span>⚡</span>Atención rápida</div>
-    <div class="card"><span>🚚</span>Delivery en la zona</div>
-    <div class="card"><span>💬</span>Cotiza por WhatsApp</div>
+  <div class="wrap">
+    <h2>Horario y ubicación</h2>
+    <p><b>Lunes a sábado:</b> 8:00 a.m. - 7:00 p.m.</p>
+    <p>📍 Av. Ejemplo 456, tu distrito</p>
+    <p>🚚 Delivery en la zona</p>
   </div>
 </section>
 
-<section>
-  <h2>Horario y ubicación</h2>
-  <p>Lunes a sábado: 8:00 a.m. - 7:00 p.m.<br>Av. Ejemplo 456, tu distrito</p>
-</section>
+<button class="btn flotante" id="abrir">📋 Mi lista (<span id="contador">0</span>)</button>
+
+<div class="hoja" id="hoja">
+  <div class="hoja-cab"><h3>Mi lista de cotización</h3><button class="cerrar" id="cerrar">✕</button></div>
+  <div id="items"></div>
+  <a class="btn" id="enviar" target="_blank" rel="noopener">Enviar lista por WhatsApp</a>
+</div>
 
 <footer>
-  Página de ejemplo hecha por <a href="https://erick-ag-create.github.io">Erick</a>.
+  Página de ejemplo hecha por <a href="../">Erick</a>.<br>
   ¿Quieres una igual para tu negocio? Escríbeme.
 </footer>
+
+<script>
+  const NUMERO = "51921732805";
+
+  const productos = [
+    {n:"Martillo de uña", d:"Mango de fibra", c:"Herramientas", i:"🔨"},
+    {n:"Alicate universal", d:"8 pulgadas", c:"Herramientas", i:"🔧"},
+    {n:"Taladro percutor", d:"Con juego de brocas", c:"Herramientas", i:"🛠️"},
+    {n:"Flexómetro", d:"5 metros", c:"Herramientas", i:"📏"},
+    {n:"Tubo PVC", d:"1/2 pulgada", c:"Gasfitería", i:"🚰"},
+    {n:"Cinta teflón", d:"Rollo", c:"Gasfitería", i:"🧵"},
+    {n:"Llave de paso", d:"1/2 pulgada", c:"Gasfitería", i:"🚿"},
+    {n:"Cable eléctrico", d:"Por metro, varios calibres", c:"Electricidad", i:"🔌"},
+    {n:"Tomacorriente doble", d:"Con placa", c:"Electricidad", i:"⚡"},
+    {n:"Foco LED", d:"9 W luz blanca", c:"Electricidad", i:"💡"},
+    {n:"Pintura látex", d:"Galón, varios colores", c:"Pinturas", i:"🎨"},
+    {n:"Brocha", d:"3 pulgadas", c:"Pinturas", i:"🖌️"},
+    {n:"Rodillo", d:"Con bandeja", c:"Pinturas", i:"🪣"},
+    {n:"Cemento", d:"Bolsa de 42.5 kg", c:"Obra", i:"🧱"},
+    {n:"Clavos", d:"Por kilo, varias medidas", c:"Obra", i:"📌"},
+    {n:"Pernos y tuercas", d:"Por unidad o caja", c:"Obra", i:"🔩"}
+  ];
+
+  const categorias = ["Todo", ...new Set(productos.map(p => p.c))];
+  let categoria = "Todo";
+  let lista = {}; // id del producto -> cantidad
+
+  const grid = document.getElementById("grid");
+  const chips = document.getElementById("chips");
+  const buscador = document.getElementById("buscador");
+  const items = document.getElementById("items");
+  const enviar = document.getElementById("enviar");
+  const contador = document.getElementById("contador");
+  const hoja = document.getElementById("hoja");
+
+  function dibujarChips() {
+    chips.innerHTML = categorias.map(c =>
+      `<button class="chip ${c === categoria ? "activo" : ""}" data-cat="${c}">${c}</button>`
+    ).join("");
+  }
+
+  function dibujarProductos() {
+    const q = buscador.value.toLowerCase();
+    const html = productos.map((p, id) => {
+      if (categoria !== "Todo" && p.c !== categoria) return "";
+      if (q && !(p.n + " " + p.d).toLowerCase().includes(q)) return "";
+      return `<div class="prod">
+        <div class="fila"><div class="ico">${p.i}</div>
+          <div class="txt"><span class="cat">${p.c}</span><b>${p.n}</b><small>${p.d}</small></div></div>
+        <button class="add" data-id="${id}">+ Agregar</button></div>`;
+    }).join("");
+    grid.innerHTML = html || '<p class="vacio">No encontramos ese producto. Escríbenos y lo consultamos.</p>';
+  }
+
+  function dibujarLista() {
+    const ids = Object.keys(lista);
+    contador.textContent = ids.reduce((s, id) => s + lista[id], 0);
+    if (!ids.length) {
+      items.innerHTML = '<p class="vacio">Tu lista está vacía. Agrega productos con el botón "+ Agregar".</p>';
+      enviar.style.display = "none";
+      return;
+    }
+    enviar.style.display = "block";
+    items.innerHTML = ids.map(id => `<div class="item"><span>${productos[id].n}</span>
+      <div class="cant"><button data-id="${id}" data-d="-1">−</button><b>${lista[id]}</b>
+      <button data-id="${id}" data-d="1">+</button></div></div>`).join("");
+    const texto = "Hola, quisiera cotizar:\n" +
+      ids.map(id => `- ${lista[id]} x ${productos[id].n} (${productos[id].d})`).join("\n");
+    enviar.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(texto);
+  }
+
+  chips.addEventListener("click", e => {
+    if (!e.target.dataset.cat) return;
+    categoria = e.target.dataset.cat;
+    dibujarChips();
+    dibujarProductos();
+  });
+
+  buscador.addEventListener("input", dibujarProductos);
+
+  grid.addEventListener("click", e => {
+    const id = e.target.dataset.id;
+    if (id === undefined) return;
+    lista[id] = (lista[id] || 0) + 1;
+    dibujarLista();
+    e.target.textContent = "✔ Agregado";
+    setTimeout(() => { e.target.textContent = "+ Agregar"; }, 800);
+  });
+
+  items.addEventListener("click", e => {
+    const id = e.target.dataset.id;
+    if (id === undefined) return;
+    lista[id] += Number(e.target.dataset.d);
+    if (lista[id] <= 0) delete lista[id];
+    dibujarLista();
+  });
+
+  document.getElementById("abrir").addEventListener("click", () => hoja.classList.add("abierta"));
+  document.getElementById("cerrar").addEventListener("click", () => hoja.classList.remove("abierta"));
+
+  dibujarChips();
+  dibujarProductos();
+  dibujarLista();
+</script>
 </body>
 </html>
