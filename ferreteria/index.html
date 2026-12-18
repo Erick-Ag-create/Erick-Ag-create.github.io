@@ -97,7 +97,8 @@
 
 <footer>
   Página de ejemplo hecha por <a href="../">Erick</a>.<br>
-  ¿Quieres una igual para tu negocio? Escríbeme.
+  ¿Quieres una igual para tu negocio?<br>
+  <a class="btn" id="contacto" target="_blank" rel="noopener">Quiero una página igual</a>
 </footer>
 
 <script>
@@ -124,7 +125,7 @@
 
   const categorias = ["Todo", ...new Set(productos.map(p => p.c))];
   let categoria = "Todo";
-  let lista = {}; // id del producto -> cantidad
+  let lista = {};
 
   const grid = document.getElementById("grid");
   const chips = document.getElementById("chips");
@@ -133,6 +134,8 @@
   const enviar = document.getElementById("enviar");
   const contador = document.getElementById("contador");
   const hoja = document.getElementById("hoja");
+  document.getElementById("contacto").href = "https://wa.me/" + NUMERO + "?text=" +
+  encodeURIComponent("Hola Erick, vi tu página de ejemplo de la ferretería y me interesa una igual para mi negocio. (Mensaje enviado desde: erick-ag-create.github.io/ferreteria)");
 
   function dibujarChips() {
     chips.innerHTML = categorias.map(c =>
@@ -165,8 +168,10 @@
     items.innerHTML = ids.map(id => `<div class="item"><span>${productos[id].n}</span>
       <div class="cant"><button data-id="${id}" data-d="-1">−</button><b>${lista[id]}</b>
       <button data-id="${id}" data-d="1">+</button></div></div>`).join("");
-    const texto = "Hola, quisiera cotizar:\n" +
-      ids.map(id => `- ${lista[id]} x ${productos[id].n} (${productos[id].d})`).join("\n");
+    const texto = "Hola Erick, probé tu página de ejemplo de la ferretería y me interesa una igual para mi negocio.\n\n" +
+      "Así quedó la lista que armé de prueba:\n" +
+      ids.map(id => `- ${lista[id]} x ${productos[id].n} (${productos[id].d})`).join("\n") +
+  "\n\n(Mensaje enviado desde: erick-ag-create.github.io/ferreteria)";
     enviar.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(texto);
   }
 
