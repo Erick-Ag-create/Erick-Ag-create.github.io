@@ -12,6 +12,7 @@
   html { scroll-behavior: smooth; }
   body { margin:0; font-family:'Poppins',Arial,sans-serif; background:var(--fondo); color:var(--carbon); line-height:1.5; }
   .wrap { max-width:900px; margin:0 auto; padding:0 18px; }
+  .demo-banner { background:var(--amarillo); color:var(--carbon); text-align:center; padding:10px 16px; font-size:.85rem; font-weight:700; }
   .franja { height:12px; background:repeating-linear-gradient(45deg,var(--amarillo) 0 16px,var(--carbon) 16px 32px); }
   header { background:var(--carbon); color:#fff; padding:44px 0 40px; text-align:center; }
   .etiqueta { display:inline-block; background:var(--amarillo); color:var(--carbon); font-weight:700; font-size:.75rem; letter-spacing:.12em; padding:4px 12px; border-radius:4px; margin-bottom:12px; }
@@ -57,6 +58,7 @@
 </head>
 <body>
 
+<div class="demo-banner">Demostración conceptual: el negocio, los productos y los datos son ficticios.</div>
 <div class="franja"></div>
 <header>
   <div class="wrap">
@@ -72,7 +74,7 @@
 <section id="catalogo">
   <div class="wrap">
     <h2>Catálogo</h2>
-    <input id="buscador" type="search" placeholder="Busca: martillo, cemento, foco...">
+    <input id="buscador" type="search" aria-label="Buscar productos" placeholder="Busca: martillo, cemento, foco...">
     <div class="chips" id="chips"></div>
     <div class="grid" id="grid"></div>
   </div>
@@ -87,16 +89,16 @@
   </div>
 </section>
 
-<button class="btn flotante" id="abrir">📋 Mi lista (<span id="contador">0</span>)</button>
+<button class="btn flotante" id="abrir">Mi lista (<span id="contador">0</span>)</button>
 
-<div class="hoja" id="hoja">
-  <div class="hoja-cab"><h3>Mi lista de cotización</h3><button class="cerrar" id="cerrar">✕</button></div>
+<div class="hoja" id="hoja" role="dialog" aria-modal="true" aria-labelledby="hoja-titulo">
+  <div class="hoja-cab"><h3 id="hoja-titulo">Mi lista de cotización</h3><button class="cerrar" id="cerrar" aria-label="Cerrar lista">✕</button></div>
   <div id="items"></div>
   <a class="btn" id="enviar" target="_blank" rel="noopener">Enviar lista por WhatsApp</a>
 </div>
 
 <footer>
-  Página de ejemplo hecha por <a href="../">Erick</a>.<br>
+  Página de ejemplo hecha por <a href="../">Erick AG</a>.<br>
   ¿Quieres una igual para tu negocio?<br>
   <a class="btn" id="contacto" target="_blank" rel="noopener">Quiero una página igual</a>
 </footer>
@@ -147,7 +149,7 @@
     const q = buscador.value.toLowerCase();
     const html = productos.map((p, id) => {
       if (categoria !== "Todo" && p.c !== categoria) return "";
-      if (q && !(p.n + " " + p.d).toLowerCase().includes(q)) return "";
+      if (q && !(p.n + " " + p.d + " " + p.c).toLowerCase().includes(q)) return "";
       return `<div class="prod">
         <div class="fila"><div class="ico">${p.i}</div>
           <div class="txt"><span class="cat">${p.c}</span><b>${p.n}</b><small>${p.d}</small></div></div>
@@ -201,8 +203,26 @@
     dibujarLista();
   });
 
-  document.getElementById("abrir").addEventListener("click", () => hoja.classList.add("abierta"));
-  document.getElementById("cerrar").addEventListener("click", () => hoja.classList.remove("abierta"));
+  const botonAbrir = document.getElementById("abrir");
+  const botonCerrar = document.getElementById("cerrar");
+  hoja.inert = true;
+
+  function abrirHoja() {
+    hoja.inert = false;
+    hoja.classList.add("abierta");
+    botonCerrar.focus();
+  }
+  function cerrarHoja() {
+    hoja.classList.remove("abierta");
+    hoja.inert = true;
+    botonAbrir.focus();
+  }
+
+  botonAbrir.addEventListener("click", abrirHoja);
+  botonCerrar.addEventListener("click", cerrarHoja);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && hoja.classList.contains("abierta")) cerrarHoja();
+  });
 
   dibujarChips();
   dibujarProductos();
