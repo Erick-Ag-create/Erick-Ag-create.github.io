@@ -30,6 +30,8 @@
   .ejemplo { text-decoration:none; color:inherit; transition:transform .2s; }
   .ejemplo:hover { transform:translateY(-4px); }
   .ejemplo .ver { color:var(--accent); font-weight:600; margin-top:10px; display:block; }
+  .demo-tag { display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#fde68a; background:#422006; border:1px solid #854d0e; border-radius:999px; padding:2px 10px; margin-bottom:10px; }
+  .lead { text-align:center; color:var(--muted); max-width:520px; margin:-12px auto 24px; }
   .cta { text-align:center; background:var(--card); border-radius:20px; padding:40px 20px; }
   .cta p { color:var(--muted); max-width:460px; margin:0 auto 20px; }
   footer { text-align:center; color:var(--muted); font-size:.85rem; padding:30px 20px; }
@@ -43,7 +45,7 @@
     <h1>Que tus clientes te encuentren y te escriban <span>en un clic</span></h1>
     <p class="sub">Soy Erick. Hago páginas simples, rápidas y que se ven bien en el celular, con botón directo a tu WhatsApp.</p>
     <a class="btn wa" data-msg="Hola Erick, vi tu página y quiero una para mi negocio">Quiero mi página</a>
-    <a class="btn ghost" href="#ejemplos">Ver ejemplos</a>
+    <a class="btn ghost" href="#ejemplos">Ver demostraciones</a>
   </div>
 </header>
 
@@ -72,10 +74,11 @@
 
 <section id="ejemplos">
   <div class="wrap">
-    <h2>Ejemplos</h2>
+    <h2>Demostraciones</h2>
+    <p class="lead">Páginas de ejemplo con negocios y datos ficticios, para que veas cómo podría quedar la tuya.</p>
     <div class="grid">
-      <a class="card ejemplo" href="bodega/"><h3>🛒 Bodega</h3><p>Productos con precios y pedidos por WhatsApp.</p><span class="ver">Ver ejemplo →</span></a>
-      <a class="card ejemplo" href="ferreteria/"><h3>🔧 Ferretería</h3><p>Catálogo y cotización por WhatsApp.</p><span class="ver">Ver ejemplo →</span></a>
+      <a class="card ejemplo" href="bodega/"><span class="demo-tag">Demo ficticia</span><h3>🛒 Bodega</h3><p>Productos con precios y pedidos por WhatsApp.</p><span class="ver">Ver demostración →</span></a>
+      <a class="card ejemplo" href="ferreteria/"><span class="demo-tag">Demo ficticia</span><h3>🔧 Ferretería</h3><p>Catálogo y cotización por WhatsApp.</p><span class="ver">Ver demostración →</span></a>
     </div>
   </div>
 </section>
@@ -85,7 +88,7 @@
     <div class="cta">
       <h2>¿Hablamos?</h2>
       <p>Cuéntame qué negocio tienes y te explico cómo quedaría tu página. Sin compromiso.</p>
-      <a class="btn wa" data-msg="Hola Erick AG, quisiera más información sobre una página web">Escríbeme por WhatsApp</a>
+      <a class="btn wa" data-msg="Hola Erick, quisiera más información sobre una página web">Escríbeme por WhatsApp</a>
     </div>
   </div>
 </section>
