@@ -18,6 +18,7 @@
   .btn { display:inline-block; padding:14px 26px; border-radius:999px; text-decoration:none; font-weight:700; margin:6px; }
   .btn.wa { background:var(--wa); color:#052e16; }
   .btn.map { background:rgba(255,255,255,.2); color:#fff; border:2px solid rgba(255,255,255,.6); }
+  .demo-banner { background:#fef08a; color:#422006; text-align:center; padding:10px 16px; font-size:.85rem; font-weight:600; }
   .aviso { background:var(--dark); color:#fde68a; text-align:center; padding:12px; font-size:.95rem; }
   section { padding:44px 0; }
   h2 { text-align:center; color:var(--main); font-size:1.6rem; margin:0 0 24px; }
@@ -38,14 +39,16 @@
 </head>
 <body>
 
+<div class="demo-banner">Demostración conceptual: el negocio, los datos y los precios son ficticios.</div>
+
 <header>
   <h1>Bodega Don Lucho</h1>
   <p>Todo lo que necesitas, cerca de tu casa.</p>
   <a class="btn wa" data-msg="Hola Erick, vi tu página de ejemplo de la bodega y me interesa una igual para mi negocio. (Mensaje enviado desde: erick-ag-create.github.io/bodega)">Pedir por WhatsApp</a>
-  <a class="btn map" href="https://maps.google.com" target="_blank" rel="noopener">Cómo llegar</a>
+  <a class="btn map" href="#ubicacion">Cómo llegar</a>
 </header>
 
-<div class="aviso">🚚 Delivery gratis en la zona por compras desde S/ 30</div>
+<div class="aviso">Delivery gratis en la zona por compras desde S/ 30</div>
 
 <section>
   <div class="wrap">
@@ -75,13 +78,14 @@
 
 <section class="info">
   <div class="wrap">
-    <h2>Horario y ubicación</h2>
+    <h2 id="ubicacion">Horario y ubicación</h2>
     <p><b>Lunes a sábado:</b> 7:00 a.m. - 10:00 p.m.<br><b>Domingos:</b> 8:00 a.m. - 8:00 p.m.</p>
-    <p>📍 Av. Ejemplo 123, tu distrito</p>
+    <p>📍 Av. Ejemplo 123, tu distrito <small>(dirección de ejemplo)</small></p>
+    <p class="nota">En una página real, aquí iría el botón de Google Maps con la ubicación exacta del negocio.</p>
   </div>
 </section>
 
-<a class="flotante wa" data-msg="Hola Erick, vi tu página de ejemplo de la bodega y me interesa una igual para mi negocio. (Mensaje enviado desde: erick-ag-create.github.io/bodega)"">💬 Pedir</a>
+<a class="flotante wa" data-msg="Hola Erick, vi tu página de ejemplo de la bodega y me interesa una igual para mi negocio. (Mensaje enviado desde: erick-ag-create.github.io/bodega)">💬 Pedir</a>
 
 <footer>
   Página de ejemplo hecha por <a href="../">Erick AG</a>.<br>
